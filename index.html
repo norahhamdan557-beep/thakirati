@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#426d59">
+<title>ذاكرتي | رفيق يومك</title>
+<style>
+:root{--green:#426d59;--green2:#e7efe8;--cream:#f7f5ef;--sand:#f3e9d8;--ink:#24352c;--muted:#758278;--white:#fff;--line:#e6e9e3;--orange:#d9a878}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);font-family:Tahoma,Arial,sans-serif;color:var(--ink);min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:480px;margin:auto;min-height:100vh;background:var(--cream);position:relative;padding-bottom:88px}
+.top{padding:22px 20px 14px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--green);font-size:21px}
+.logo{width:43px;height:43px;border-radius:15px;background:var(--green2);display:grid;place-items:center;font-size:23px}
+main{padding:8px 18px 22px}.eyebrow{color:var(--muted);font-size:13px;margin:0 0 8px}
+h1{font-size:26px;margin:0 0 8px;line-height:1.45}h2{font-size:19px;margin:0 0 14px}h3{font-size:16px;margin:0 0 8px}
+p{line-height:1.7}.muted{color:var(--muted)}.card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:17px;margin:14px 0;box-shadow:0 5px 18px #24352c08}
+.hero{background:var(--green);color:white;border-radius:26px;padding:22px;margin:12px 0 18px}
+.hero p{margin:5px 0 0;color:#e3eee6}.hero .date{font-size:13px;color:#d4e4d8}
+.bigbtn{width:100%;padding:16px;border-radius:17px;background:var(--green);color:white;font-weight:700;margin:7px 0}
+.secondary{background:var(--green2);color:var(--green)}.light{background:white;color:var(--green);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{background:white;border:1px solid var(--line);border-radius:19px;padding:16px;text-align:right;min-height:112px;color:var(--ink)}
+.tile .ico{font-size:26px;display:block;margin-bottom:10px}.tile strong{display:block;margin-bottom:4px}.tile small{color:var(--muted)}
+.task{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
+.task .time{min-width:55px;color:var(--green);font-weight:bold;font-size:14px}.task .tasktext{flex:1}.tasktext small{display:block;color:var(--muted);margin-top:5px}
+.check{width:27px;height:27px;border:2px solid #b9c9bd;border-radius:9px;background:white;color:white}.check.done{background:var(--green);border-color:var(--green)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}
+.nav button{background:transparent;color:var(--muted);font-size:11px;display:grid;gap:4px;justify-items:center;min-width:58px}.nav button span{font-size:21px}.nav button.active{color:var(--green);font-weight:bold}
+.hidden{display:none!important}.back{background:var(--green2);color:var(--green);border-radius:12px;padding:10px 13px}
+.field{display:block;margin:14px 0}.field label{display:block;font-weight:bold;font-size:14px;margin-bottom:8px}.field input,.field select{width:100%;padding:14px;border:1px solid var(--line);border-radius:14px;background:white;color:var(--ink)}
+.pill{display:inline-block;background:var(--sand);padding:7px 11px;border-radius:20px;font-size:12px;color:#775d3d}
+.person{display:flex;align-items:center;gap:12px}.avatar{width:54px;height:54px;border-radius:18px;background:var(--sand);display:grid;place-items:center;font-size:26px}
+.notice{background:#fff8eb;border:1px solid #f1dfbf;border-radius:16px;padding:13px;color:#765b35;font-size:13px;line-height:1.7}
+.mapmock{height:230px;border-radius:20px;background:#e8eee6;position:relative;overflow:hidden;display:grid;place-items:center}
+.mapmock:before,.mapmock:after{content:"";position:absolute;background:#fff;transform:rotate(-25deg);width:130%;height:18px;top:40%;left:-10%}.mapmock:after{transform:rotate(35deg);top:65%}
+.pin{z-index:1;background:var(--green);color:white;padding:13px;border-radius:50% 50% 50% 8px;transform:rotate(-45deg);font-size:18px}.pin span{display:block;transform:rotate(45deg)}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#24352c;color:white;padding:12px 18px;border-radius:14px;z-index:9;display:none;max-width:90%;font-size:13px}
+.small{font-size:12px}.center{text-align:center}.welcome{padding-top:45px}.welcome .biglogo{width:100px;height:100px;margin:15px auto 22px;border-radius:32px;background:var(--green2);display:grid;place-items:center;font-size:54px}
+@media(min-width:600px){body{padding:20px 0}.app{border-radius:28px;overflow:hidden;min-height:calc(100vh - 40px);box-shadow:0 15px 50px #24352c15}.nav{bottom:20px;border-radius:0 0 28px 28px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand"><div class="logo">🧠</div><span>ذاكرتي</span></div>
+  <button class="back" onclick="go('welcome')" aria-label="العودة">⌂</button>
+</header>
+<main>
+<section id="welcome" class="screen welcome center">
+  <div class="biglogo">🧠</div>
+  <p class="eyebrow">رفيقك اللطيف في كل يوم</p>
+  <h1>أهلاً بك في ذاكرتي</h1>
+  <p class="muted">نساعدك على تذكّر مواعيدك وأحبائك، ونرافقك لتنظيم يومك بكل سهولة.</p>
+  <div class="card" style="text-align:right">
+    <h3>كيف تريد استخدام التطبيق؟</h3>
+    <button class="bigbtn" onclick="setRole('patient')">👤 حساب المريض</button>
+    <button class="bigbtn secondary" onclick="setRole('family')">👨‍👩‍👧 حساب فرد العائلة</button>
+  </div>
+  <p class="small muted">نموذج تجريبي للتصميم وتجربة التنقل بين الشاشات</p>
+</section>
+
+<section id="patient" class="screen hidden">
+  <p class="eyebrow" id="greeting">صباح الخير ☀️</p>
+  <h1>أهلاً بك يا أحمد</h1>
+  <div class="hero"><div class="date" id="today"></div><h2 style="margin:10px 0 4px">هذا هو جدول يومك 🌿</h2><p>خطوة صغيرة كل مرة، ويوم جميل بإذن الله.</p></div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2>مهام اليوم</h2><span class="pill" id="taskCount">3 مهام</span></div>
+    <div id="patientTasks"></div>
+    <button class="bigbtn secondary" onclick="go('tasks')">عرض كل المهام</button>
+  </div>
+  <div class="grid">
+    <button class="tile" onclick="go('familyList')"><span class="ico">❤️</span><strong>أفراد عائلتي</strong><small>تعرّف على أحبائك</small></button>
+    <button class="tile" onclick="go('location')"><span class="ico">📍</span><strong>مكاني الآمن</strong><small>معلومات الموقع</small></button>
+    <button class="tile" onclick="speakNext()"><span class="ico">🔊</span><strong>استمع لتذكيراتي</strong><small>قراءة المهام بصوت</small></button>
+    <button class="tile" onclick="go('help')"><span class="ico">☎️</span><strong>أحتاج مساعدة</strong><small>جهات الاتصال</small></button>
+  </div>
+</section>
+
+<section id="family" class="screen hidden">
+  <p class="eyebrow">لوحة متابعة العائلة</p><h1>مرحباً بك 👋</h1>
+  <p class="muted">تابع يوم أحمد وساعده على تنظيم مواعيده.</p>
+  <div class="hero"><div class="date">الحساب المرتبط</div><h2>أحمد محمد</h2><p>حالة النموذج: متصل تجريبياً</p></div>
+  <div class="grid">
+    <button class="tile" onclick="go('add')"><span class="ico">➕</span><strong>إضافة موعد</strong><small>أنشئ تذكيراً جديداً</small></button>
+    <button class="tile" onclick="go('tasks')"><span class="ico">🗓️</span><strong>جدول اليوم</strong><small>عرض المهام</small></button>
+    <button class="tile" onclick="go('location')"><span class="ico">📍</span><strong>الموقع</strong><small>إعدادات المنطقة الآمنة</small></button>
+    <button class="tile" onclick="go('alerts')"><span class="ico">🔔</span><strong>التنبيهات</strong><small>متابعة التذكيرات</small></button>
+  </div>
+  <div class="card"><h2>ملخص اليوم</h2><div class="task"><span class="time">3</span><div class="tasktext">مواعيد اليوم<small>مهام مسجلة في النموذج</small></div><strong id="familyTaskCount">3</strong></div><div class="task"><span class="time">✓</span><div class="tasktext">حالة التنبيهات<small>تجريبية داخل النموذج</small></div><span class="pill">مفعّلة</span></div></div>
+</section>
+
+<section id="tasks" class="screen hidden">
+  <p class="eyebrow">جدول اليوم</p><h1>مهامي اليومية</h1>
+  <div class="card"><div id="allTasks"></div><button class="bigbtn secondary" onclick="speakNext()">🔊 استمع إلى مهامي</button></div>
+  <button class="bigbtn" onclick="go('add')">＋ إضافة مهمة جديدة</button>
+</section>
+
+<section id="add" class="screen hidden">
+  <p class="eyebrow">تنظيم اليوم</p><h1>إضافة تذكير جديد</h1>
+  <div class="card">
+    <div class="field"><label for="taskName">اسم الموعد أو المهمة</label><input id="taskName" placeholder="مثلاً: موعد المستشفى"></div>
+    <div class="field"><label for="taskTime">الوقت</label><input id="taskTime" type="time" value="10:00"></div>
+    <div class="field"><label for="taskType">نوع التذكير</label><select id="taskType"><option>موعد طبي</option><option>دواء</option><option>وجبة</option><option>زيارة عائلية</option><option>مهمة يومية</option></select></div>
+    <button class="bigbtn" onclick="addTask()">حفظ التذكير</button>
+    <button class="bigbtn light" onclick="go('tasks')">إلغاء</button>
+  </div>
+</section>
+
+<section id="familyList" class="screen hidden">
+  <p class="eyebrow">الأشخاص المقربون</p><h1>أفراد عائلتي ❤️</h1>
+  <div class="card"><div class="person"><div class="avatar">👩🏻</div><div><strong>سارة</strong><div class="muted small">ابنتي</div></div></div></div>
+  <div class="card"><div class="person"><div class="avatar">👨🏻</div><div><strong>خالد</strong><div class="muted small">ابني</div></div></div></div>
+  <div class="card"><div class="person"><div class="avatar">👵🏻</div><div><strong>نورة</strong><div class="muted small">زوجتي</div></div></div></div>
+  <p class="small muted">هذه أسماء وصور رمزية توضيحية، ويمكن استبدالها ببيانات العائلة بعد موافقتها.</p>
+</section>
+
+<section id="location" class="screen hidden">
+  <p class="eyebrow">السلامة والخصوصية</p><h1>مكاني الآمن 📍</h1>
+  <div class="mapmock"><div class="pin"><span>📍</span></div></div>
+  <div class="card"><h3>المنطقة الآمنة</h3><p class="muted">المنزل – مثال توضيحي</p><span class="pill">إعداد تجريبي</span></div>
+  <div class="notice">هذه خريطة شكلية للعرض فقط. لا يتم إرسال موقع حقيقي أو تتبّعه في هذه النسخة. تفعيل الموقع الفعلي يتطلب موافقة واضحة وصلاحيات الجهاز.</div>
+</section>
+
+<section id="alerts" class="screen hidden">
+  <p class="eyebrow">متابعة العائلة</p><h1>التنبيهات 🔔</h1>
+  <div class="card"><div class="task"><span class="time">🔔</span><div class="tasktext">تذكير بموعد المستشفى<small>اليوم – 10:00 صباحاً</small></div><span class="pill">تجريبي</span></div><div class="task"><span class="time">🔔</span><div class="tasktext">حان وقت الغداء<small>اليوم – 2:00 مساءً</small></div><span class="pill">تجريبي</span></div></div>
+  <div class="notice">التنبيهات هنا أمثلة للعرض، وليست إشعارات تعمل في الخلفية بعد إغلاق التطبيق.</div>
+</section>
+
+<section id="help" class="screen hidden">
+  <p class="eyebrow">المساعدة</p><h1>جهات الاتصال المهمة</h1>
+  <div class="card"><div class="person"><div class="avatar">👩🏻</div><div style="flex:1"><strong>سارة – ابنتي</strong><div class="muted small">جهة اتصال للطوارئ</div></div><a href="tel:0000000000" style="color:var(--green)">اتصال</a></div></div>
+  <div class="notice">الرقم المعروض تجريبي. يجب إضافة رقم صحيح بموافقة صاحبه قبل استخدام التطبيق فعلياً.</div>
+</section>
+
+<section id="settings" class="screen hidden">
+  <p class="eyebrow">التفضيلات</p><h1>الإعدادات</h1>
+  <div class="card"><h3>سهولة الاستخدام</h3><p class="muted">الأزرار كبيرة والنصوص واضحة لتسهيل التفاعل.</p><button class="bigbtn secondary" onclick="speak('مرحباً بك في تطبيق ذاكرتي. يمكنك الاستماع إلى التذكيرات من الصفحة الرئيسية.')">🔊 تجربة الصوت</button></div>
+  <div class="card"><h3>الخصوصية</h3><p class="muted">الموقع والبيانات الشخصية تحتاج موافقة وإعدادات حماية قبل الإطلاق الفعلي.</p></div>
+  <button class="bigbtn light" onclick="go('welcome')">تبديل الحساب</button>
+</section>
+</main>
+<nav class="nav hidden" id="nav">
+  <button id="navHome" onclick="go(role==='patient'?'patient':'family')"><span>⌂</span>الرئيسية</button>
+  <button id="navTasks" onclick="go('tasks')"><span>🗓️</span>المهام</button>
+  <button id="navFamily" onclick="go(role==='patient'?'familyList':'alerts')"><span>❤️</span><span id="navFamilyLabel">العائلة</span></button>
+  <button id="navSettings" onclick="go('settings')"><span>⚙️</span>الإعدادات</button>
+</nav>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+let role='patient';
+let tasks=[
+ {name:'موعد المستشفى',time:'10:00',type:'موعد طبي',done:false},
+ {name:'تناول وجبة الغداء',time:'14:00',type:'وجبة',done:false},
+ {name:'زيارة سارة',time:'17:00',type:'زيارة عائلية',done:false}
+];
+function todayText(){return new Intl.DateTimeFormat('ar-SA',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date())}
+document.getElementById('today').textContent=todayText();
+let hr=new Date().getHours();document.getElementById('greeting').textContent=hr<12?'صباح الخير ☀️':hr<18?'مساء الخير 🌤️':'مساء الخير 🌙';
+function setRole(r){role=r;document.getElementById('nav').classList.remove('hidden');document.getElementById('navFamilyLabel').textContent=r==='patient'?'العائلة':'التنبيهات';renderTasks();go(r)}
+function go(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+ let active=id==='patient'||id==='family'?'navHome':id==='tasks'||id==='add'?'navTasks':id==='familyList'||id==='alerts'||id==='help'?'navFamily':id==='settings'?'navSettings':'';
+ if(active)document.getElementById(active).classList.add('active');
+ window.scrollTo(0,0);renderTasks();
+}
+function renderTasks(){
+ let html=tasks.map((t,i)=>`<div class="task"><span class="time">${t.time}</span><div class="tasktext">${t.name}<small>${t.type}</small></div><button class="check ${t.done?'done':''}" onclick="toggleTask(${i})">${t.done?'✓':''}</button></div>`).join('');
+ document.getElementById('patientTasks').innerHTML=html;
+ document.getElementById('allTasks').innerHTML=html;
+ document.getElementById('taskCount').textContent=tasks.length+' مهام';
+ document.getElementById('familyTaskCount').textContent=tasks.length;
+}
+function toggleTask(i){tasks[i].done=!tasks[i].done;renderTasks();toast(tasks[i].done?'أحسنت! تم إنجاز المهمة 🌷':'تم تحديث المهمة')}
+function addTask(){
+ let name=document.getElementById('taskName').value.trim(),time=document.getElementById('taskTime').value,type=document.getElementById('taskType').value;
+ if(!name){toast('اكتب اسم المهمة أولاً');return}
+ tasks.push({name,time,type,done:false});tasks.sort((a,b)=>a.time.localeCompare(b.time));
+ document.getElementById('taskName').value='';renderTasks();toast('تمت إضافة التذكير إلى جدول اليوم');go('tasks');
+}
+function speak(text){if(!('speechSynthesis'in window)){toast('ميزة الصوت غير مدعومة في هذا المتصفح');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';u.rate=.88;speechSynthesis.speak(u)}
+function speakNext(){if(!tasks.length){speak('ليس لديك مهام مسجلة اليوم');return}let t=tasks.find(x=>!x.done)||tasks[0];speak('تذكيرك القادم: '+t.name+'، الساعة '+t.time)}
+function toast(msg){let el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',2600)}
+</script>
+</body>
+</html>
